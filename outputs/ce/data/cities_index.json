@@ -1,0 +1,1290 @@
+[
+  {
+    "cd": "13897",
+    "nome": "Fortaleza",
+    "eleitores": 1769681,
+    "locais": 190,
+    "secoes": 942
+  },
+  {
+    "cd": "13730",
+    "nome": "Caucaia",
+    "eleitores": 245552,
+    "locais": 104,
+    "secoes": 478
+  },
+  {
+    "cd": "14478",
+    "nome": "Juazeiro do Norte",
+    "eleitores": 198133,
+    "locais": 81,
+    "secoes": 444
+  },
+  {
+    "cd": "15857",
+    "nome": "Maracanaú",
+    "eleitores": 177944,
+    "locais": 57,
+    "secoes": 413
+  },
+  {
+    "cd": "15598",
+    "nome": "Sobral",
+    "eleitores": 151272,
+    "locais": 95,
+    "secoes": 461
+  },
+  {
+    "cd": "14290",
+    "nome": "Itapipoca",
+    "eleitores": 99396,
+    "locais": 109,
+    "secoes": 380
+  },
+  {
+    "cd": "13854",
+    "nome": "Crato",
+    "eleitores": 95241,
+    "locais": 91,
+    "secoes": 377
+  },
+  {
+    "cd": "14559",
+    "nome": "Maranguape",
+    "eleitores": 83049,
+    "locais": 74,
+    "secoes": 306
+  },
+  {
+    "cd": "14117",
+    "nome": "Iguatu",
+    "eleitores": 70885,
+    "locais": 80,
+    "secoes": 275
+  },
+  {
+    "cd": "13196",
+    "nome": "Aquiraz",
+    "eleitores": 67875,
+    "locais": 59,
+    "secoes": 236
+  },
+  {
+    "cd": "15270",
+    "nome": "Quixadá",
+    "eleitores": 60825,
+    "locais": 81,
+    "secoes": 231
+  },
+  {
+    "cd": "13188",
+    "nome": "Horizonte",
+    "eleitores": 60746,
+    "locais": 39,
+    "secoes": 193
+  },
+  {
+    "cd": "13838",
+    "nome": "Crateús",
+    "eleitores": 60000,
+    "locais": 81,
+    "secoes": 267
+  },
+  {
+    "cd": "13552",
+    "nome": "Canindé",
+    "eleitores": 59811,
+    "locais": 76,
+    "secoes": 234
+  },
+  {
+    "cd": "15296",
+    "nome": "Quixeramobim",
+    "eleitores": 59318,
+    "locais": 88,
+    "secoes": 223
+  },
+  {
+    "cd": "13692",
+    "nome": "Cascavel",
+    "eleitores": 59169,
+    "locais": 77,
+    "secoes": 219
+  },
+  {
+    "cd": "15695",
+    "nome": "Tianguá",
+    "eleitores": 58484,
+    "locais": 58,
+    "secoes": 227
+  },
+  {
+    "cd": "15377",
+    "nome": "Russas",
+    "eleitores": 58008,
+    "locais": 65,
+    "secoes": 207
+  },
+  {
+    "cd": "13226",
+    "nome": "Eusébio",
+    "eleitores": 57927,
+    "locais": 34,
+    "secoes": 180
+  },
+  {
+    "cd": "14958",
+    "nome": "Pacatuba",
+    "eleitores": 57567,
+    "locais": 34,
+    "secoes": 183
+  },
+  {
+    "cd": "14753",
+    "nome": "Morada Nova",
+    "eleitores": 56869,
+    "locais": 53,
+    "secoes": 209
+  },
+  {
+    "cd": "13218",
+    "nome": "Aracati",
+    "eleitores": 56752,
+    "locais": 86,
+    "secoes": 218
+  },
+  {
+    "cd": "14931",
+    "nome": "Pacajus",
+    "eleitores": 53465,
+    "locais": 46,
+    "secoes": 194
+  },
+  {
+    "cd": "13374",
+    "nome": "Barbalha",
+    "eleitores": 51514,
+    "locais": 47,
+    "secoes": 170
+  },
+  {
+    "cd": "15490",
+    "nome": "São Gonçalo do Amarante",
+    "eleitores": 51164,
+    "locais": 42,
+    "secoes": 174
+  },
+  {
+    "cd": "14095",
+    "nome": "Icó",
+    "eleitores": 51036,
+    "locais": 44,
+    "secoes": 199
+  },
+  {
+    "cd": "13510",
+    "nome": "Camocim",
+    "eleitores": 50379,
+    "locais": 67,
+    "secoes": 189
+  },
+  {
+    "cd": "13030",
+    "nome": "Acaraú",
+    "eleitores": 49126,
+    "locais": 46,
+    "secoes": 175
+  },
+  {
+    "cd": "15717",
+    "nome": "Trairi",
+    "eleitores": 48683,
+    "locais": 74,
+    "secoes": 187
+  },
+  {
+    "cd": "15830",
+    "nome": "Viçosa do Ceará",
+    "eleitores": 48030,
+    "locais": 57,
+    "secoes": 183
+  },
+  {
+    "cd": "15679",
+    "nome": "Tauá",
+    "eleitores": 47146,
+    "locais": 88,
+    "secoes": 202
+  },
+  {
+    "cd": "14532",
+    "nome": "Limoeiro do Norte",
+    "eleitores": 46589,
+    "locais": 64,
+    "secoes": 176
+  },
+  {
+    "cd": "13439",
+    "nome": "Beberibe",
+    "eleitores": 46056,
+    "locais": 65,
+    "secoes": 167
+  },
+  {
+    "cd": "13951",
+    "nome": "Granja",
+    "eleitores": 44000,
+    "locais": 58,
+    "secoes": 166
+  },
+  {
+    "cd": "13471",
+    "nome": "Boa Viagem",
+    "eleitores": 42463,
+    "locais": 73,
+    "secoes": 174
+  },
+  {
+    "cd": "14273",
+    "nome": "Itapajé",
+    "eleitores": 39023,
+    "locais": 39,
+    "secoes": 156
+  },
+  {
+    "cd": "13056",
+    "nome": "Acopiara",
+    "eleitores": 38356,
+    "locais": 73,
+    "secoes": 186
+  },
+  {
+    "cd": "15474",
+    "nome": "São Benedito",
+    "eleitores": 37533,
+    "locais": 38,
+    "secoes": 149
+  },
+  {
+    "cd": "13480",
+    "nome": "Itaitinga",
+    "eleitores": 36782,
+    "locais": 22,
+    "secoes": 135
+  },
+  {
+    "cd": "13498",
+    "nome": "Brejo Santo",
+    "eleitores": 36361,
+    "locais": 55,
+    "secoes": 154
+  },
+  {
+    "cd": "15873",
+    "nome": "Amontada",
+    "eleitores": 36286,
+    "locais": 54,
+    "secoes": 135
+  },
+  {
+    "cd": "14630",
+    "nome": "Mauriti",
+    "eleitores": 36221,
+    "locais": 65,
+    "secoes": 162
+  },
+  {
+    "cd": "15113",
+    "nome": "Pedra Branca",
+    "eleitores": 34976,
+    "locais": 66,
+    "secoes": 166
+  },
+  {
+    "cd": "15954",
+    "nome": "Itarema",
+    "eleitores": 34391,
+    "locais": 36,
+    "secoes": 118
+  },
+  {
+    "cd": "14010",
+    "nome": "Guaraciaba do Norte",
+    "eleitores": 34078,
+    "locais": 34,
+    "secoes": 126
+  },
+  {
+    "cd": "15458",
+    "nome": "Santa Quitéria",
+    "eleitores": 33649,
+    "locais": 53,
+    "secoes": 135
+  },
+  {
+    "cd": "15059",
+    "nome": "Paracuru",
+    "eleitores": 33558,
+    "locais": 23,
+    "secoes": 116
+  },
+  {
+    "cd": "14710",
+    "nome": "Mombaça",
+    "eleitores": 32887,
+    "locais": 43,
+    "secoes": 159
+  },
+  {
+    "cd": "14176",
+    "nome": "Ipu",
+    "eleitores": 32860,
+    "locais": 51,
+    "secoes": 135
+  },
+  {
+    "cd": "15156",
+    "nome": "Pentecoste",
+    "eleitores": 32272,
+    "locais": 39,
+    "secoes": 142
+  },
+  {
+    "cd": "15814",
+    "nome": "Várzea Alegre",
+    "eleitores": 32154,
+    "locais": 35,
+    "secoes": 131
+  },
+  {
+    "cd": "14192",
+    "nome": "Ipueiras",
+    "eleitores": 31396,
+    "locais": 70,
+    "secoes": 162
+  },
+  {
+    "cd": "14613",
+    "nome": "Massapê",
+    "eleitores": 31258,
+    "locais": 38,
+    "secoes": 115
+  },
+  {
+    "cd": "14699",
+    "nome": "Missão Velha",
+    "eleitores": 30677,
+    "locais": 36,
+    "secoes": 120
+  },
+  {
+    "cd": "14397",
+    "nome": "Jaguaribe",
+    "eleitores": 29629,
+    "locais": 23,
+    "secoes": 110
+  },
+  {
+    "cd": "14419",
+    "nome": "Jaguaruana",
+    "eleitores": 28629,
+    "locais": 36,
+    "secoes": 115
+  },
+  {
+    "cd": "13412",
+    "nome": "Baturité",
+    "eleitores": 28241,
+    "locais": 28,
+    "secoes": 112
+  },
+  {
+    "cd": "15075",
+    "nome": "Parambu",
+    "eleitores": 27526,
+    "locais": 56,
+    "secoes": 119
+  },
+  {
+    "cd": "15733",
+    "nome": "Ubajara",
+    "eleitores": 27151,
+    "locais": 38,
+    "secoes": 117
+  },
+  {
+    "cd": "15997",
+    "nome": "Paraipaba",
+    "eleitores": 27138,
+    "locais": 26,
+    "secoes": 94
+  },
+  {
+    "cd": "15636",
+    "nome": "Tabuleiro do Norte",
+    "eleitores": 25740,
+    "locais": 32,
+    "secoes": 98
+  },
+  {
+    "cd": "15415",
+    "nome": "Santana do Acaraú",
+    "eleitores": 25480,
+    "locais": 66,
+    "secoes": 122
+  },
+  {
+    "cd": "13307",
+    "nome": "Ocara",
+    "eleitores": 25336,
+    "locais": 37,
+    "secoes": 103
+  },
+  {
+    "cd": "13633",
+    "nome": "Caririaçu",
+    "eleitores": 25217,
+    "locais": 48,
+    "secoes": 113
+  },
+  {
+    "cd": "13234",
+    "nome": "Aracoiaba",
+    "eleitores": 24831,
+    "locais": 43,
+    "secoes": 96
+  },
+  {
+    "cd": "14877",
+    "nome": "Nova Russas",
+    "eleitores": 24762,
+    "locais": 46,
+    "secoes": 114
+  },
+  {
+    "cd": "14516",
+    "nome": "Lavras da Mangabeira",
+    "eleitores": 24409,
+    "locais": 30,
+    "secoes": 112
+  },
+  {
+    "cd": "15334",
+    "nome": "Redenção",
+    "eleitores": 24140,
+    "locais": 33,
+    "secoes": 94
+  },
+  {
+    "cd": "15890",
+    "nome": "Cruz",
+    "eleitores": 23720,
+    "locais": 24,
+    "secoes": 92
+  },
+  {
+    "cd": "14893",
+    "nome": "Novo Oriente",
+    "eleitores": 23407,
+    "locais": 21,
+    "secoes": 97
+  },
+  {
+    "cd": "14575",
+    "nome": "Marco",
+    "eleitores": 23112,
+    "locais": 30,
+    "secoes": 88
+  },
+  {
+    "cd": "14435",
+    "nome": "Jardim",
+    "eleitores": 22795,
+    "locais": 25,
+    "secoes": 98
+  },
+  {
+    "cd": "14672",
+    "nome": "Milagres",
+    "eleitores": 22536,
+    "locais": 45,
+    "secoes": 97
+  },
+  {
+    "cd": "15652",
+    "nome": "Tamboril",
+    "eleitores": 21633,
+    "locais": 32,
+    "secoes": 105
+  },
+  {
+    "cd": "13455",
+    "nome": "Bela Cruz",
+    "eleitores": 21436,
+    "locais": 31,
+    "secoes": 104
+  },
+  {
+    "cd": "13005",
+    "nome": "Jijoca de Jericoacoara",
+    "eleitores": 21339,
+    "locais": 19,
+    "secoes": 72
+  },
+  {
+    "cd": "14133",
+    "nome": "Independência",
+    "eleitores": 21297,
+    "locais": 62,
+    "secoes": 111
+  },
+  {
+    "cd": "13757",
+    "nome": "Cedro",
+    "eleitores": 20712,
+    "locais": 37,
+    "secoes": 124
+  },
+  {
+    "cd": "13536",
+    "nome": "Campos Sales",
+    "eleitores": 20707,
+    "locais": 35,
+    "secoes": 116
+  },
+  {
+    "cd": "13242",
+    "nome": "Guaiúba",
+    "eleitores": 20652,
+    "locais": 18,
+    "secoes": 71
+  },
+  {
+    "cd": "13331",
+    "nome": "Aurora",
+    "eleitores": 20620,
+    "locais": 28,
+    "secoes": 83
+  },
+  {
+    "cd": "15555",
+    "nome": "Senador Pompeu",
+    "eleitores": 20534,
+    "locais": 48,
+    "secoes": 109
+  },
+  {
+    "cd": "14494",
+    "nome": "Jucás",
+    "eleitores": 20506,
+    "locais": 22,
+    "secoes": 88
+  },
+  {
+    "cd": "13285",
+    "nome": "Pindoretama",
+    "eleitores": 20392,
+    "locais": 14,
+    "secoes": 70
+  },
+  {
+    "cd": "13811",
+    "nome": "Coreaú",
+    "eleitores": 19946,
+    "locais": 29,
+    "secoes": 98
+  },
+  {
+    "cd": "14079",
+    "nome": "Ibiapina",
+    "eleitores": 19893,
+    "locais": 36,
+    "secoes": 89
+  },
+  {
+    "cd": "15911",
+    "nome": "Forquilha",
+    "eleitores": 19808,
+    "locais": 18,
+    "secoes": 70
+  },
+  {
+    "cd": "14338",
+    "nome": "Itatira",
+    "eleitores": 19744,
+    "locais": 27,
+    "secoes": 72
+  },
+  {
+    "cd": "14230",
+    "nome": "Irauçuba",
+    "eleitores": 19331,
+    "locais": 18,
+    "secoes": 75
+  },
+  {
+    "cd": "13129",
+    "nome": "Barreira",
+    "eleitores": 19204,
+    "locais": 20,
+    "secoes": 67
+  },
+  {
+    "cd": "14796",
+    "nome": "Morrinhos",
+    "eleitores": 18973,
+    "locais": 26,
+    "secoes": 71
+  },
+  {
+    "cd": "15318",
+    "nome": "Quixeré",
+    "eleitores": 18886,
+    "locais": 22,
+    "secoes": 66
+  },
+  {
+    "cd": "13315",
+    "nome": "Assaré",
+    "eleitores": 18849,
+    "locais": 26,
+    "secoes": 91
+  },
+  {
+    "cd": "15776",
+    "nome": "Uruburetama",
+    "eleitores": 18627,
+    "locais": 22,
+    "secoes": 69
+  },
+  {
+    "cd": "13161",
+    "nome": "Chorozinho",
+    "eleitores": 18341,
+    "locais": 25,
+    "secoes": 72
+  },
+  {
+    "cd": "14915",
+    "nome": "Orós",
+    "eleitores": 17708,
+    "locais": 29,
+    "secoes": 97
+  },
+  {
+    "cd": "13870",
+    "nome": "Farias Brito",
+    "eleitores": 17653,
+    "locais": 18,
+    "secoes": 66
+  },
+  {
+    "cd": "13595",
+    "nome": "Caridade",
+    "eleitores": 17513,
+    "locais": 26,
+    "secoes": 67
+  },
+  {
+    "cd": "13250",
+    "nome": "Araripe",
+    "eleitores": 17485,
+    "locais": 29,
+    "secoes": 72
+  },
+  {
+    "cd": "15938",
+    "nome": "Icapuí",
+    "eleitores": 17466,
+    "locais": 21,
+    "secoes": 59
+  },
+  {
+    "cd": "13501",
+    "nome": "Fortim",
+    "eleitores": 17305,
+    "locais": 16,
+    "secoes": 57
+  },
+  {
+    "cd": "13390",
+    "nome": "Barro",
+    "eleitores": 17304,
+    "locais": 22,
+    "secoes": 76
+  },
+  {
+    "cd": "13102",
+    "nome": "Quiterianópolis",
+    "eleitores": 16861,
+    "locais": 29,
+    "secoes": 73
+  },
+  {
+    "cd": "14311",
+    "nome": "Itapiúna",
+    "eleitores": 16495,
+    "locais": 24,
+    "secoes": 63
+  },
+  {
+    "cd": "98558",
+    "nome": "Umirim",
+    "eleitores": 16320,
+    "locais": 17,
+    "secoes": 62
+  },
+  {
+    "cd": "98574",
+    "nome": "Varjota",
+    "eleitores": 16213,
+    "locais": 30,
+    "secoes": 66
+  },
+  {
+    "cd": "13579",
+    "nome": "Capistrano",
+    "eleitores": 16131,
+    "locais": 24,
+    "secoes": 56
+  },
+  {
+    "cd": "14052",
+    "nome": "Hidrolândia",
+    "eleitores": 16099,
+    "locais": 21,
+    "secoes": 62
+  },
+  {
+    "cd": "13650",
+    "nome": "Cariús",
+    "eleitores": 16079,
+    "locais": 29,
+    "secoes": 65
+  },
+  {
+    "cd": "13323",
+    "nome": "Tejuçuoca",
+    "eleitores": 15967,
+    "locais": 22,
+    "secoes": 66
+  },
+  {
+    "cd": "15350",
+    "nome": "Reriutaba",
+    "eleitores": 15842,
+    "locais": 25,
+    "secoes": 82
+  },
+  {
+    "cd": "13382",
+    "nome": "Banabuiú",
+    "eleitores": 15754,
+    "locais": 30,
+    "secoes": 60
+  },
+  {
+    "cd": "14354",
+    "nome": "Jaguaretama",
+    "eleitores": 15691,
+    "locais": 27,
+    "secoes": 68
+  },
+  {
+    "cd": "13617",
+    "nome": "Cariré",
+    "eleitores": 15557,
+    "locais": 30,
+    "secoes": 60
+  },
+  {
+    "cd": "15881",
+    "nome": "Croatá",
+    "eleitores": 15448,
+    "locais": 22,
+    "secoes": 60
+  },
+  {
+    "cd": "13080",
+    "nome": "Tururu",
+    "eleitores": 15435,
+    "locais": 15,
+    "secoes": 64
+  },
+  {
+    "cd": "14737",
+    "nome": "Monsenhor Tabosa",
+    "eleitores": 15275,
+    "locais": 19,
+    "secoes": 70
+  },
+  {
+    "cd": "13404",
+    "nome": "Barroquinha",
+    "eleitores": 15085,
+    "locais": 16,
+    "secoes": 48
+  },
+  {
+    "cd": "98531",
+    "nome": "Quixelô",
+    "eleitores": 15067,
+    "locais": 33,
+    "secoes": 58
+  },
+  {
+    "cd": "15237",
+    "nome": "Porteiras",
+    "eleitores": 14782,
+    "locais": 21,
+    "secoes": 60
+  },
+  {
+    "cd": "13021",
+    "nome": "Madalena",
+    "eleitores": 14756,
+    "locais": 24,
+    "secoes": 52
+  },
+  {
+    "cd": "15440",
+    "nome": "Salitre",
+    "eleitores": 14733,
+    "locais": 26,
+    "secoes": 58
+  },
+  {
+    "cd": "13676",
+    "nome": "Carnaubal",
+    "eleitores": 14709,
+    "locais": 19,
+    "secoes": 64
+  },
+  {
+    "cd": "15172",
+    "nome": "Pereiro",
+    "eleitores": 14579,
+    "locais": 21,
+    "secoes": 63
+  },
+  {
+    "cd": "15610",
+    "nome": "Solonópole",
+    "eleitores": 14349,
+    "locais": 12,
+    "secoes": 68
+  },
+  {
+    "cd": "15431",
+    "nome": "Santana do Cariri",
+    "eleitores": 14067,
+    "locais": 22,
+    "secoes": 58
+  },
+  {
+    "cd": "13919",
+    "nome": "Frecheirinha",
+    "eleitores": 13659,
+    "locais": 10,
+    "secoes": 46
+  },
+  {
+    "cd": "14060",
+    "nome": "Ibaretama",
+    "eleitores": 13527,
+    "locais": 18,
+    "secoes": 48
+  },
+  {
+    "cd": "14656",
+    "nome": "Meruoca",
+    "eleitores": 13319,
+    "locais": 19,
+    "secoes": 46
+  },
+  {
+    "cd": "13064",
+    "nome": "Graça",
+    "eleitores": 12974,
+    "locais": 16,
+    "secoes": 48
+  },
+  {
+    "cd": "14850",
+    "nome": "Nova Olinda",
+    "eleitores": 12864,
+    "locais": 16,
+    "secoes": 48
+  },
+  {
+    "cd": "14818",
+    "nome": "Mucambo",
+    "eleitores": 12788,
+    "locais": 10,
+    "secoes": 44
+  },
+  {
+    "cd": "13170",
+    "nome": "Apuiarés",
+    "eleitores": 12765,
+    "locais": 22,
+    "secoes": 54
+  },
+  {
+    "cd": "15393",
+    "nome": "Saboeiro",
+    "eleitores": 12762,
+    "locais": 23,
+    "secoes": 71
+  },
+  {
+    "cd": "15920",
+    "nome": "Ibicuitinga",
+    "eleitores": 12633,
+    "locais": 17,
+    "secoes": 52
+  },
+  {
+    "cd": "15539",
+    "nome": "São Luís do Curu",
+    "eleitores": 12609,
+    "locais": 13,
+    "secoes": 54
+  },
+  {
+    "cd": "13145",
+    "nome": "Acarape",
+    "eleitores": 12558,
+    "locais": 18,
+    "secoes": 42
+  },
+  {
+    "cd": "13137",
+    "nome": "Alto Santo",
+    "eleitores": 12411,
+    "locais": 21,
+    "secoes": 62
+  },
+  {
+    "cd": "14214",
+    "nome": "Iracema",
+    "eleitores": 12324,
+    "locais": 11,
+    "secoes": 44
+  },
+  {
+    "cd": "13277",
+    "nome": "Aratuba",
+    "eleitores": 12301,
+    "locais": 12,
+    "secoes": 51
+  },
+  {
+    "cd": "14680",
+    "nome": "Miraíma",
+    "eleitores": 12199,
+    "locais": 22,
+    "secoes": 49
+  },
+  {
+    "cd": "15199",
+    "nome": "Piquet Carneiro",
+    "eleitores": 12136,
+    "locais": 20,
+    "secoes": 70
+  },
+  {
+    "cd": "13463",
+    "nome": "Choró",
+    "eleitores": 11842,
+    "locais": 25,
+    "secoes": 46
+  },
+  {
+    "cd": "13072",
+    "nome": "Aiuaba",
+    "eleitores": 11392,
+    "locais": 17,
+    "secoes": 52
+  },
+  {
+    "cd": "15792",
+    "nome": "Uruoca",
+    "eleitores": 11212,
+    "locais": 12,
+    "secoes": 43
+  },
+  {
+    "cd": "15970",
+    "nome": "Milhã",
+    "eleitores": 11149,
+    "locais": 10,
+    "secoes": 57
+  },
+  {
+    "cd": "13773",
+    "nome": "Chaval",
+    "eleitores": 11092,
+    "locais": 17,
+    "secoes": 50
+  },
+  {
+    "cd": "14974",
+    "nome": "Pacoti",
+    "eleitores": 10974,
+    "locais": 22,
+    "secoes": 49
+  },
+  {
+    "cd": "14591",
+    "nome": "Martinópole",
+    "eleitores": 10706,
+    "locais": 10,
+    "secoes": 35
+  },
+  {
+    "cd": "13340",
+    "nome": "Ipaporanga",
+    "eleitores": 10606,
+    "locais": 18,
+    "secoes": 54
+  },
+  {
+    "cd": "15091",
+    "nome": "Paramoti",
+    "eleitores": 10397,
+    "locais": 18,
+    "secoes": 52
+  },
+  {
+    "cd": "13099",
+    "nome": "Alcântaras",
+    "eleitores": 10301,
+    "locais": 11,
+    "secoes": 44
+  },
+  {
+    "cd": "15210",
+    "nome": "Poranga",
+    "eleitores": 10042,
+    "locais": 21,
+    "secoes": 49
+  },
+  {
+    "cd": "15016",
+    "nome": "Palhano",
+    "eleitores": 10012,
+    "locais": 15,
+    "secoes": 35
+  },
+  {
+    "cd": "13714",
+    "nome": "Catarina",
+    "eleitores": 9978,
+    "locais": 18,
+    "secoes": 41
+  },
+  {
+    "cd": "15032",
+    "nome": "Palmácia",
+    "eleitores": 9968,
+    "locais": 16,
+    "secoes": 46
+  },
+  {
+    "cd": "13994",
+    "nome": "Groaíras",
+    "eleitores": 9841,
+    "locais": 11,
+    "secoes": 35
+  },
+  {
+    "cd": "14834",
+    "nome": "Mulungu",
+    "eleitores": 9820,
+    "locais": 9,
+    "secoes": 35
+  },
+  {
+    "cd": "13447",
+    "nome": "Catunda",
+    "eleitores": 9552,
+    "locais": 10,
+    "secoes": 33
+  },
+  {
+    "cd": "14150",
+    "nome": "Ipaumirim",
+    "eleitores": 9473,
+    "locais": 12,
+    "secoes": 40
+  },
+  {
+    "cd": "13420",
+    "nome": "Ararendá",
+    "eleitores": 9410,
+    "locais": 19,
+    "secoes": 45
+  },
+  {
+    "cd": "14370",
+    "nome": "Jaguaribara",
+    "eleitores": 8864,
+    "locais": 10,
+    "secoes": 34
+  },
+  {
+    "cd": "15130",
+    "nome": "Penaforte",
+    "eleitores": 8826,
+    "locais": 10,
+    "secoes": 30
+  },
+  {
+    "cd": "13935",
+    "nome": "General Sampaio",
+    "eleitores": 8588,
+    "locais": 12,
+    "secoes": 35
+  },
+  {
+    "cd": "13048",
+    "nome": "Pires Ferreira",
+    "eleitores": 8502,
+    "locais": 17,
+    "secoes": 39
+  },
+  {
+    "cd": "14770",
+    "nome": "Moraújo",
+    "eleitores": 8326,
+    "locais": 16,
+    "secoes": 41
+  },
+  {
+    "cd": "15253",
+    "nome": "Potengi",
+    "eleitores": 8088,
+    "locais": 14,
+    "secoes": 41
+  },
+  {
+    "cd": "13013",
+    "nome": "Abaiara",
+    "eleitores": 7934,
+    "locais": 13,
+    "secoes": 32
+  },
+  {
+    "cd": "13366",
+    "nome": "Tarrafas",
+    "eleitores": 7449,
+    "locais": 17,
+    "secoes": 40
+  },
+  {
+    "cd": "15989",
+    "nome": "Deputado Irapuan Pinheiro",
+    "eleitores": 7376,
+    "locais": 7,
+    "secoes": 33
+  },
+  {
+    "cd": "14451",
+    "nome": "Jati",
+    "eleitores": 7257,
+    "locais": 15,
+    "secoes": 31
+  },
+  {
+    "cd": "13153",
+    "nome": "Antonina do Norte",
+    "eleitores": 7243,
+    "locais": 9,
+    "secoes": 31
+  },
+  {
+    "cd": "14257",
+    "nome": "Itaiçaba",
+    "eleitores": 7139,
+    "locais": 12,
+    "secoes": 29
+  },
+  {
+    "cd": "13110",
+    "nome": "Altaneira",
+    "eleitores": 7109,
+    "locais": 10,
+    "secoes": 27
+  },
+  {
+    "cd": "13293",
+    "nome": "Arneiroz",
+    "eleitores": 7088,
+    "locais": 8,
+    "secoes": 31
+  },
+  {
+    "cd": "15571",
+    "nome": "Senador Sá",
+    "eleitores": 6928,
+    "locais": 4,
+    "secoes": 23
+  },
+  {
+    "cd": "14036",
+    "nome": "Guaramiranga",
+    "eleitores": 6785,
+    "locais": 9,
+    "secoes": 25
+  },
+  {
+    "cd": "15750",
+    "nome": "Umari",
+    "eleitores": 6623,
+    "locais": 9,
+    "secoes": 31
+  },
+  {
+    "cd": "14990",
+    "nome": "Pacujá",
+    "eleitores": 6617,
+    "locais": 7,
+    "secoes": 24
+  },
+  {
+    "cd": "13978",
+    "nome": "Granjeiro",
+    "eleitores": 6414,
+    "locais": 8,
+    "secoes": 25
+  },
+  {
+    "cd": "15512",
+    "nome": "São João do Jaguaribe",
+    "eleitores": 6065,
+    "locais": 9,
+    "secoes": 27
+  },
+  {
+    "cd": "13269",
+    "nome": "Potiretama",
+    "eleitores": 5726,
+    "locais": 12,
+    "secoes": 24
+  },
+  {
+    "cd": "13200",
+    "nome": "Ereré",
+    "eleitores": 5702,
+    "locais": 9,
+    "secoes": 23
+  },
+  {
+    "cd": "13358",
+    "nome": "Baixio",
+    "eleitores": 5464,
+    "locais": 9,
+    "secoes": 23
+  }
+]

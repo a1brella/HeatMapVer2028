@@ -1,0 +1,14 @@
+# Bancos pesados (>100 MB) e downloads brutos do TSE
+data/ceara_eleicoes.duckdb
+data/ceara_eleicoes.duckdb.wal
+data/downloads/
+
+# Pacotes compactados de deploy
+outputs/*.tar.gz
+
+# Python / ambiente
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
