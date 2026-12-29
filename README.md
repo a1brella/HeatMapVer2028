@@ -11,6 +11,7 @@ python -m http.server 8000 --directory outputs
 ```
 
 Acesse no navegador:
+- **Atlas Ceará:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/). A nova interface em outputs/index.html, atlas.js e atlas.css lê os JSON municipais diretamente. O fundo do mapa usa OpenStreetMap e requer internet.
 - **Dashboard Juazeiro do Norte (arquivo único):** `http://localhost:8000/dashboard_juazeiro.html`
 - **Portal Ceará 184 municípios:** `http://localhost:8000/ce/`
 

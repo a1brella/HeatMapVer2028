@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="brand.svg" /><title>
+    Atlas Ceará · Mapa eleitoral</title
+  ><link rel="stylesheet" href="leaflet.min.css" /><link
+    rel="stylesheet"
+    href="atlas.css"
+  />
+
+  <main>
+    <div class="identity">
+      <b><img src="brand.svg" width="38" /><span>Atlas Ceará</span></b>
+      <button id="theme" title="Alternar tema"><i>sun</i></button
+      ><button
+        id="panelToggle"
+        aria-controls="filtersPanel"
+        aria-expanded="true"
+        aria-label="Recolher painel"
+        title="Recolher painel"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="M9 4v16" />
+          <path class="arrow" d="m17 9-3 3 3 3" />
+        </svg>
+      </button>
+    </div>
+    <aside id="filtersPanel" aria-label="Resultados e filtros">
+      <div class="scroll">
+        <section class="location">
+          <button id="city">
+            <strong id="town">Juazeiro do Norte</strong><i>chevron-down</i>
+          </button>
+          <div class="query">
+            <button
+              id="filterToggle"
+              title="Filtros de eleição, zona e bairro"
+              aria-expanded="false"
+              aria-controls="filterTray"
+            >
+              <i>sliders-horizontal</i><span class="filterText">Filtros</span
+              ><span id="scope"></span><i>chevron-down</i></button
+            ><button id="search" title="Buscar local de votação">
+              <i>search</i><span>Buscar local de votação</span>
+            </button>
+          </div>
+          <div id="filterTray" hidden>
+            <div id="voting" hidden>
+              <div class="pair">
+                <label
+                  >Eleição<select id="metric">
+                    <option value="24">2024</option>
+                    <option value="26">2026</option>
+                  </select></label
+                >
+                <label>Cargo<select id="office"></select></label>
+              </div>
+              <p id="notice"></p>
+              <div id="single">
+                <label>Partido<select id="party"></select></label
+                ><label
+                  >Candidato<button id="choose"></button
+                  ><select id="candidate" hidden></select
+                ></label>
+              </div>
+            </div>
+            <div class="pair">
+              <label>Zona<select id="zone"></select></label
+              ><label
+                >Bairro<button id="chooseArea"></button
+                ><select hidden id="district"></select
+              ></label>
+            </div>
+
+            <button id="clearAll">Limpar filtros</button>
+          </div>
+          <div id="tabs">
+            <button data-key="compare">Blocos</button
+            ><button data-key="24">Votos</button
+            ><button data-key="el">Eleitores</button
+            ><button data-key="sec">Seções</button>
+          </div>
+        </section>
+        <div id="selection" hidden>
+          <button
+            id="backToCity"
+            title="Voltar à visão geral"
+            aria-label="Voltar à visão geral"
+          >
+            <i>chevron-right</i></button
+          ><strong id="selectionName" aria-live="polite"></strong>
+        </div>
+        <section class="overview">
+          <div id="headline" aria-live="polite"></div>
+          <canvas
+            id="locator"
+            aria-hidden="true"
+            width="240"
+            height="176"
+          ></canvas>
+        </section>
+        <div id="bloc" hidden>
+          <h2>
+            Votos por bloco<button id="configure">
+              Ver partidos <i>chevron-right</i>
+            </button>
+          </h2>
+          <div id="splitBar" aria-hidden="true"></div>
+          <div id="summary"></div>
+        </div>
+        <div id="stats"></div>
+        <section class="neighborhoods">
+          <h2>
+            <span id="rankTitle">Bairros</span
+            ><button id="more" aria-label="Ver todos os bairros">
+              Ver todos <i>chevron-right</i>
+            </button>
+          </h2>
+          <div id="ranking"></div>
+        </section>
+        <p id="sourceNote"></p>
+      </div>
+      <div class="actions">
+        <button onclick="about.showModal()"><i>info</i>Sobre os dados</button
+        ><button id="exportBtn"><i>download</i>Exportar CSV</button>
+      </div>
+    </aside>
+    <article>
+      <div id="map"></div>
+      <div id="context"></div>
+      <nav aria-label="Visualização">
+        <button data-mode="margin"><i>chart-no-axes-column</i>Vantagem</button
+        ><button data-mode="areas">
+          <i>layers</i><span id="areaName">Vencedor</span></button
+        ><button data-mode="heat"><i>flame</i>Calor</button
+        ><button data-mode="points"><i>map-pin</i>Locais</button>
+      </nav>
+
+      <div id="controls">
+        <button id="expand" title="Ampliar mapa"><i>maximize</i></button
+        ><button onclick="map.zoomIn()" title="Aproximar"><i>plus</i></button
+        ><button onclick="map.zoomOut()" title="Afastar"><i>minus</i></button
+        ><button onclick="resetView(true)" title="Enquadrar todos os locais">
+          <i>locate</i>
+        </button>
+      </div>
+      <button hidden id="resetArea" title="Voltar ao município"></button>
+      <footer>
+        <section id="heatChoice" aria-label="Votos por bloco" hidden>
+          <button data-side="value">Todos</button
+          ><button data-side="left">Esquerda</button
+          ><button data-side="middle">Centro</button
+          ><button data-side="right">Direita</button>
+        </section>
+        <strong id="legend"></strong>
+        <div></div>
+        <section id="scale"></section>
+        <details id="adjust">
+          <summary title="Ajustar calor" aria-label="Ajustar calor">
+            <i>sliders-horizontal</i>
+          </summary>
+          <label id="radiusLabel"
+            >Alcance<input
+              aria-label="Alcance do calor"
+              type="range"
+              min="150"
+              max="1200"
+              step="50"
+              value="650"
+              id="radius" /><span id="meters"></span
+          ></label>
+          <label id="softLabel"
+            >Desfoque<input
+              id="softness"
+              type="range"
+              min="0"
+              max="100"
+              value="55" /><span id="blurValue"></span
+          ></label>
+        </details>
+        <section id="ramp"></section>
+      </footer>
+      <output hidden></output>
+    </article>
+  </main>
+  <dialog id="groups">
+    <button onclick="groups.close()" title="Fechar"><i>x</i></button>
+    <h2>Comparar blocos</h2>
+    <p>
+      O padrão segue o
+      <a
+        target="_blank"
+        href="https://deolhonasurnas.ufg.br/wp-content/uploads/2025/07/RelatorioAviolenciapoliticadegenero.pdf#page=20"
+        >quadro 4 do De Olho nas Urnas</a
+      >. Centro-esquerda entra em esquerda e centro-direita em direita. O Atlas
+      usa MOBILIZA (antigo PMN) no centro e PRD e MISSÃO à direita. A
+      classificação é aproximada e editável. O mapa considera votos disponíveis
+      por partido, sem inferir a ideologia dos moradores.
+    </p>
+    <button id="defaults">Restaurar padrão</button>
+    <div id="parties"></div>
+    <button id="apply">Aplicar comparação</button>
+  </dialog>
+  <dialog id="picker">
+    <button onclick="picker.close()" title="Fechar"><i>x</i></button>
+    <h2 id="heading"></h2>
+    <input placeholder="Pesquisar…" type="search" />
+    <div id="results"></div>
+  </dialog>
+  <dialog id="about">
+    <button onclick="about.close()" title="Fechar"><i>x</i></button>
+    <h2>Sobre os dados</h2>
+    <p>
+      Base local do projeto HeatMapVer2028 para 184 municípios do Ceará. Os
+      registros de 2026 não foram verificados junto ao TSE.
+    </p>
+    <p>
+      O calor soma os valores dos locais próximos, com intensidade relativa à
+      maior concentração visível. O alcance é dado em metros. Locais mostra o
+      valor individual pelo tamanho do círculo. Bairros usa o total por
+      território aproximado do projeto, sem limites oficiais. Os totais
+      consideram também locais sem coordenadas.
+    </p>
+    <p>
+      A votação soma exclusivamente os registros disponíveis por local, que
+      podem ser parciais. As porcentagens dos blocos usam apenas os votos
+      agrupados. As linhas representam bairros aproximados. Ao filtrar uma zona,
+      o contorno inclui os bairros com locais dessa zona. O mapa começa no
+      núcleo urbano. Use a mira para enquadrar todos os locais. O CSV inclui os
+      locais da seleção atual.
+    </p>
+    <a href="ce/">Portal estadual original</a> ·
+    <a href="dashboard_juazeiro.html">Painel de Juazeiro</a>
+  </dialog>
+  <script src="leaflet.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="atlas.js"></script>
+</html>
