@@ -33,7 +33,7 @@ const map = L.map("map", {
 let tiles,
   data,
   cities,
-  mode = "heat",
+  mode = "urna",
   rows,
   mapRows,
   inspecting = false,
@@ -111,8 +111,119 @@ radius.oninput = softness.oninput = () => {
   frame = requestAnimationFrame(heat);
 };
 const labelHits = [];
+const urnaPalette = [
+  "#2563eb",
+  "#e11d48",
+  "#16a34a",
+  "#d97706",
+  "#9333ea",
+  "#0891b2",
+  "#db2777",
+  "#65a30d",
+  "#ea580c",
+  "#4f46e5",
+];
+const urnaOtherColor = "#64748b";
+function filteredRecords(c) {
+  let list = records(c);
+  if (key === "24") {
+    if (party.value) list = list.filter((r) => partyOf(r) === party.value);
+    if (candidate.value)
+      list = list.filter((r) => String(r[0]) === candidate.value);
+  }
+  return list;
+}
+function computeUrnaState() {
+  if (voting.hidden) return { byLoc: new Map(), legend: [], total: 0 };
+  const byLoc = new Map();
+  const counts = new Map();
+  const labelsMap = new Map();
+  for (const c of mapRows) {
+    const list = filteredRecords(c);
+    if (!list.length) continue;
+    const total = list.reduce((s, r) => s + r[2], 0);
+    const [num, name, votes] = list[0];
+    if (!votes) continue;
+    const k = String(num);
+    byLoc.set(c, { num: k, name, votes, total, top3: list.slice(0, 3) });
+    counts.set(k, (counts.get(k) || 0) + 1);
+    if (!labelsMap.has(k)) labelsMap.set(k, name);
+  }
+  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  const colorMap = new Map();
+  const legend = [];
+  ranked.forEach(([num, cnt], i) => {
+    const col = i < urnaPalette.length ? urnaPalette[i] : urnaOtherColor;
+    colorMap.set(num, col);
+    if (i < 6)
+      legend.push({
+        num,
+        cnt,
+        col,
+        name: labelsMap.get(num) || num,
+      });
+  });
+  for (const info of byLoc.values())
+    info.color = colorMap.get(info.num) || urnaOtherColor;
+  return { byLoc, legend, total: byLoc.size };
+}
+let urnaState = { byLoc: new Map(), legend: [], total: 0 };
+function urnaLabels(ctx, w, h) {
+  const taken = [];
+  const bounds = $("#map").getBoundingClientRect();
+  const avoid = ["footer", "nav", "#controls", "#resetArea", ".identity"]
+    .map((selector) => $(selector).getBoundingClientRect())
+    .filter((rect) => rect.width);
+  const items = mapRows
+    .filter(valid)
+    .map((c) => ({ c, info: urnaState.byLoc.get(c) }))
+    .filter((it) => it.info)
+    .sort((a, b) => b.info.votes - a.info.votes);
+  ctx.font = "700 11.5px DM Sans, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const topLimit = document.body.classList.contains("full")
+    ? 34
+    : innerWidth >= 900
+      ? 55
+      : 145;
+  for (const { c, info } of items) {
+    const { x, y } = map.latLngToContainerPoint(pos(c));
+    const text = info.num;
+    const pw = Math.max(26, ctx.measureText(text).width + 12),
+      ph = 20,
+      hw = pw / 2 + 2,
+      hh = ph / 2 + 2;
+    if (
+      avoid.some(
+        (rect) =>
+          x + bounds.left + hw > rect.left &&
+          x + bounds.left - hw < rect.right &&
+          y + bounds.top + hh > rect.top &&
+          y + bounds.top - hh < rect.bottom,
+      ) ||
+      x < inset() + hw + 4 ||
+      x > w - hw - 8 ||
+      y < topLimit + hh ||
+      y > h - hh - 8 ||
+      taken.some(([ax, ay, ahw]) => Math.abs(ax - x) < ahw + hw && Math.abs(ay - y) < ph + 4)
+    )
+      continue;
+    taken.push([x, y, hw]);
+    ctx.beginPath();
+    ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 10);
+    ctx.fillStyle = info.color;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#ffffffeb";
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y + 0.5);
+  }
+}
 function labels(ctx, w, h) {
   labelHits.length = 0;
+  if (mode === "urna") return urnaLabels(ctx, w, h);
   const taken = [];
   ctx.font = "680 13px DM Sans, sans-serif";
   ctx.textAlign = "center";
@@ -546,9 +657,12 @@ function draw() {
   map.closePopup();
   heat();
   const msg = $("output");
+  const isUrna = mode === "urna" && !voting.hidden;
+  if (isUrna) urnaState = computeUrnaState();
   heatChoice.hidden = !isBlocHeat();
   adjust.hidden = mode !== "heat";
   document.body.classList.toggle("blocHeat", isBlocHeat());
+  document.body.classList.toggle("urnaMode", isUrna);
   for (const b of heatChoice.children)
     b.setAttribute("aria-pressed", String(heatSide === b.dataset.side));
   heatChoice.style.setProperty(
@@ -568,7 +682,12 @@ function draw() {
       " · 20" +
       metric.value +
       "   /   Bloco mais votado"
-    : "";
+    : isUrna
+      ? office.selectedOptions[0].text +
+        " · 20" +
+        metric.value +
+        "   /   Nº de urna mais votado"
+      : "";
 
   radiusLabel.hidden = softLabel.hidden = mode !== "heat";
   ramp.hidden = mode !== "margin";
@@ -588,25 +707,57 @@ function draw() {
 
   legend.textContent = compare
     ? "Bloco mais votado"
-    : (mode === "heat"
-        ? "Concentração de "
-        : mode === "points"
-          ? "Por local · "
-          : "Por bairro · ") + unit();
-  scale.innerHTML = compare
-    ? "<span>Esquerda</span><span>Centro</span><span>Direita</span><span>Empate / sem votos</span>"
-    : mode === "heat"
-      ? "Menor<span>Maior</span>"
-      : "0<span>" +
-        fmt(
-          Math.max(
-            0,
-            ...(mode === "points"
-              ? mapRows.map((c) => c.value)
-              : rank.map((a) => a[1])),
-          ),
-        ) +
-        "</span>";
+    : isUrna
+      ? "Nº de urna líder por local · " + office.selectedOptions[0].text
+      : (mode === "heat"
+          ? "Concentração de "
+          : mode === "points"
+            ? "Por local · "
+            : "Por bairro · ") + unit();
+  if (isUrna) {
+    scale.replaceChildren();
+    let shownSum = 0;
+    const stops = [];
+    for (const item of urnaState.legend) {
+      const span = document.createElement("span");
+      span.style.setProperty("--dot", item.col);
+      span.title = item.name;
+      const shortName = item.name.split(" (")[0].split(" – ")[0];
+      span.textContent = item.num + " · " + shortName + " (" + item.cnt + ")";
+      scale.append(span);
+      const p0 = urnaState.total ? (100 * shownSum) / urnaState.total : 0;
+      shownSum += item.cnt;
+      const p1 = urnaState.total ? (100 * shownSum) / urnaState.total : 0;
+      stops.push(`${item.col} ${p0.toFixed(1)}% ${p1.toFixed(1)}%`);
+    }
+    if (urnaState.total > shownSum) {
+      const rest = urnaState.total - shownSum;
+      const span = document.createElement("span");
+      span.style.setProperty("--dot", urnaOtherColor);
+      span.textContent = "Outros (" + rest + ")";
+      scale.append(span);
+      const p0 = (100 * shownSum) / urnaState.total;
+      stops.push(`${urnaOtherColor} ${p0.toFixed(1)}% 100%`);
+    }
+    $("footer div").style.background = stops.length
+      ? "linear-gradient(90deg," + stops.join(",") + ")"
+      : "#64748b";
+  } else {
+    scale.innerHTML = compare
+      ? "<span>Esquerda</span><span>Centro</span><span>Direita</span><span>Empate / sem votos</span>"
+      : mode === "heat"
+        ? "Menor<span>Maior</span>"
+        : "0<span>" +
+          fmt(
+            Math.max(
+              0,
+              ...(mode === "points"
+                ? mapRows.map((c) => c.value)
+                : rank.map((a) => a[1])),
+            ),
+          ) +
+          "</span>";
+  }
   if (compare) {
     const neighborhoods = Object.groupBy(mapRows, (c) => c.b);
     const tally = [0, 0, 0, 0];
@@ -630,11 +781,12 @@ function draw() {
     }
   }
   if (isBlocHeat()) legend.textContent = "Concentração de votos";
-  $("footer div").style.background = compare
-    ? "linear-gradient(90deg,#e22456 33%,#ffb020 33% 66%,#2461e7 66%)"
-    : mode === "points"
-      ? "linear-gradient(90deg,transparent,#ff622d)"
-      : "linear-gradient(90deg," + heatColors().join(",") + ")";
+  if (!isUrna)
+    $("footer div").style.background = compare
+      ? "linear-gradient(90deg,#e22456 33%,#ffb020 33% 66%,#2461e7 66%)"
+      : mode === "points"
+        ? "linear-gradient(90deg,transparent,#ff622d)"
+        : "linear-gradient(90deg," + heatColors().join(",") + ")";
   const max = Math.max(1, ...mapRows.map((c) => c.value));
   if (mode === "areas" || mode === "margin") {
     const features = data.territorios_bairros?.features || [];
@@ -677,19 +829,45 @@ function draw() {
     for (const c of mapRows.filter(valid)) {
       if (isBlocHeat() && !c[heatSide]) continue;
       const dot = mode === "points";
+      const uInfo = isUrna ? urnaState.byLoc.get(c) : null;
+      if (isUrna && !uInfo) continue;
       L.circleMarker(pos(c), {
-        radius: dot
-          ? 3 + 14 * Math.sqrt(c.value / max)
-          : focusedFilter()
-            ? 5
-            : 8,
+        radius: isUrna
+          ? 6
+          : dot
+            ? 3 + 14 * Math.sqrt(c.value / max)
+            : focusedFilter()
+              ? 5
+              : 8,
         color: "#fff",
-        weight: 1,
-        opacity: dot ? 0.8 : focusedFilter() ? 1 : 0,
-        fillColor: dot ? "#ff622d" : "#14151c",
-        fillOpacity: dot ? 0.62 : focusedFilter() ? 0.89 : 0,
+        weight: isUrna ? 1.4 : 1,
+        opacity: isUrna || dot ? 0.88 : focusedFilter() ? 1 : 0,
+        fillColor: isUrna ? uInfo.color : dot ? "#ff622d" : "#14151c",
+        fillOpacity: isUrna ? 0.92 : dot ? 0.62 : focusedFilter() ? 0.89 : 0,
       })
         .on("click", (ev) => {
+          if (isUrna) {
+            const popDiv = document.createElement("div");
+            popDiv.className = "urna-pop";
+            const head = document.createElement("strong");
+            head.textContent = title(c.nm) + " · " + display(c.b);
+            popDiv.append(head);
+            for (const [idx, [num, nm, vts]] of uInfo.top3.entries()) {
+              const line = document.createElement("div");
+              const pct = uInfo.total
+                ? ((100 * vts) / uInfo.total).toLocaleString("pt-BR", {
+                    maximumFractionDigits: 1,
+                  }) + "%"
+                : "0%";
+              line.textContent = `${idx + 1}º · Nº ${num} · ${nm} — ${fmt(vts)} (${pct})`;
+              popDiv.append(line);
+            }
+            L.popup({ autoPan: false })
+              .setLatLng(pos(c))
+              .setContent(popDiv)
+              .openOn(map);
+            return;
+          }
           const name = dot ? c.b : hitArea(ev, c.b);
           inspectArea(name);
           if (dot)
@@ -700,6 +878,7 @@ function draw() {
         })
         .addTo(group);
     }
+    if (isUrna) refreshLabels();
     if (!mapRows.some(valid)) warn("Sem coordenadas disponíveis.");
   }
   if (mode === "areas" && focusedFilter() && group.getLayers().length)
@@ -773,6 +952,7 @@ const standard = Object.freeze({
   NOVO: "R",
   PRD: "R",
   MISSÃO: "R",
+  DEMOCRATA: "R",
 });
 let byLocal = new Map(),
   key = "compare",
@@ -786,7 +966,7 @@ const partyOf = (r) =>
   r[1]
     .split(" – ")
     .pop()
-    .replace(/^PC do B$/, "PCdoB");
+    .replace(/^PC ?do ?B$/i, "PCdoB");
 const records = (c) => c["v" + metric.value]?.[office.value] || [];
 const display = (n) =>
   title(n)
@@ -1039,7 +1219,7 @@ function update(fit = false) {
       line.onclick = () => {
         const target = isBlocHeat() && heatSide === field ? "value" : field;
         if (!isBlocHeat()) {
-          setMode("heat");
+          setMode("urna");
           heatSide = target;
           update();
         } else heatChoice.querySelector('[data-side="' + target + '"]').click();
@@ -1208,7 +1388,13 @@ function setKey(k) {
   voting.hidden = k === "el" || k === "sec";
   single.hidden = k === "compare";
   bloc.hidden = !single.hidden;
-  setMode(k !== "compare" && mode === "margin" ? "heat" : mode);
+  setMode(
+    voting.hidden && mode === "urna"
+      ? "points"
+      : k !== "compare" && mode === "margin"
+        ? "urna"
+        : mode,
+  );
   if (k === "24" && previous !== k) {
     filterTray.hidden = false;
     filterToggle.setAttribute("aria-expanded", "true");
@@ -1226,7 +1412,8 @@ function init() {
   ))
     zone.add(new Option(z + "ª", z));
   fillAreas();
-  metric.value = "24";
+  const has24 = data.colegios.some((c) => c.v24?.pref?.length || c.v24?.ver?.length);
+  metric.value = has24 ? "24" : "26";
   office.replaceChildren();
   candidate.replaceChildren();
   party.replaceChildren();
@@ -1239,7 +1426,7 @@ clearAll.onclick = () => {
   heatSide = "value";
   softness.value = 55;
   radius.value = 650;
-  setMode("heat");
+  setMode("urna");
   init();
   draw();
 };
@@ -1310,7 +1497,9 @@ function setMode(m) {
   mode = m;
   for (const b of document.querySelectorAll("nav button")) {
     b.classList.toggle("active", b.dataset.mode === m);
-    b.hidden = key !== "compare" && b.dataset.mode === "margin";
+    b.hidden =
+      (key !== "compare" && b.dataset.mode === "margin") ||
+      (voting.hidden && b.dataset.mode === "urna");
     areaName.textContent = key === "compare" ? "Vencedor" : "Bairros";
   }
 }
@@ -1318,10 +1507,14 @@ function setMode(m) {
 async function loadCity(id) {
   const ticket = ++request;
   try {
-    const d = await (await fetch("ce/data/" + id + "_rich.json")).json();
+    await citiesReady;
+    const info = cities?.find((c) => String(c.cd) === String(id));
+    const uf = (info?.uf || "CE").toLowerCase();
+    const d = await (await fetch(uf + "/data/" + id + "_rich.json")).json();
     if (ticket !== request) return;
     data = d;
-    town.textContent = d.nm_municipio;
+    const ufTag = d.sg_uf || info?.uf;
+    town.textContent = d.nm_municipio + (ufTag ? " · " + ufTag : "");
     init();
   } catch (e) {
     console.error(e);
@@ -1334,8 +1527,9 @@ function pick(h, list) {
   input.value = "";
   input.oninput = () => {
     results.replaceChildren();
+    let shown = 0;
     for (let [s, fn, v] of list)
-      if (fold(s).includes(fold(input.value)))
+      if (fold(s).includes(fold(input.value))) {
         button(
           results,
           s,
@@ -1345,17 +1539,29 @@ function pick(h, list) {
           },
           v,
         );
+        if (++shown >= 150) break;
+      }
     if (!results.children.length) results.textContent = "Nenhum resultado.";
   };
   input.oninput();
   picker.showModal();
   input.focus();
 }
-city.onclick = () =>
+city.onclick = () => {
+  const ufs = [...new Set((cities || []).map((c) => c.uf).filter(Boolean))];
   pick(
-    "Municípios do Ceará",
-    cities.map((c) => [c.nome, () => loadCity(c.cd)]),
+    ufs.length > 2
+      ? `Municípios · ${ufs.length} UFs (${fmt(cities.length)})`
+      : ufs.length > 1
+        ? "Municípios · " + ufs.join(" · ")
+        : "Municípios do Ceará",
+    (cities || []).map((c) => [
+      c.nome + (c.uf ? " · " + c.uf : ""),
+      () => loadCity(c.cd),
+      c.eleitores,
+    ]),
   );
+};
 const listAreas = () =>
   pick(
     "Bairros · " + unit() + (isBlocHeat() ? " · " + sideNames[heatSide] : ""),
@@ -1462,10 +1668,10 @@ exportBtn.onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-fetch("ce/data/cities_index.json")
+const citiesReady = fetch("cities_index.json")
   .then((r) => r.json())
   .then((d) => (cities = d));
-loadCity(14478);
+loadCity(new URLSearchParams(location.search).get("city") || 14478);
 new ResizeObserver(() =>
   map.invalidateSize({ animate: false, pan: true, debounceMoveend: true }),
 ).observe($("article"));

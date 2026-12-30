@@ -438,6 +438,7 @@ option {
 #summary button:before,
 .comparing #ranking button:before,
 .comparing #scale span:before,
+.urnaMode #scale span:before,
 #heatChoice button:not(:first-child):before {
   content: "";
   display: inline-block;
@@ -585,8 +586,30 @@ footer {
   font-size: 13px;
 }
 .blocHeat footer,
-.comparing footer {
+.comparing footer,
+.urnaMode footer {
   width: 344px;
+}
+.urnaMode #scale {
+  justify-content: flex-start;
+  gap: 6px 12px;
+}
+.urnaMode #scale span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.urnaMode #scale span:before {
+  margin-right: 0;
+}
+.urna-pop strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.urna-pop div {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--secondary);
 }
 footer > div {
   height: 7px;

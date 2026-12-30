@@ -11,7 +11,7 @@ python -m http.server 8000 --directory outputs
 ```
 
 Acesse no navegador:
-- **Atlas Ceará:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/). A nova interface em outputs/index.html, atlas.js e atlas.css lê os JSON municipais diretamente. O fundo do mapa usa OpenStreetMap e requer internet.
+- **Atlas Eleitoral (Brasil):** [http://127.0.0.1:8000/](http://127.0.0.1:8000/). A interface em `outputs/index.html`, `outputs/atlas.js` e `outputs/atlas.css` lê `outputs/cities_index.json` e os JSONs em `outputs/<uf>/data/` (com selo de **Nº Urna** por local de votação). O fundo do mapa usa OpenStreetMap e requer internet.
 - **Dashboard Juazeiro do Norte (arquivo único):** `http://localhost:8000/dashboard_juazeiro.html`
 - **Portal Ceará 184 municípios:** `http://localhost:8000/ce/`
 
@@ -34,6 +34,18 @@ Acesse no navegador:
      ```bash
      python scripts/build_universal_scrolltide.py
      ```
+
+## Gerar dados das 27 UFs (5.570 municípios)
+
+O repositório já inclui `outputs/ce/` (184 municípios do Ceará) e `outputs/cities_index.json` (índice das 27 UFs). Para gerar os JSONs das demais 26 UFs (ou uma UF específica) localmente:
+
+```bash
+# Todas as UFs faltantes (baixa em lotes e limpa zips temporários)
+python scripts/build_all_br.py --all
+
+# Ou apenas uma UF específica (ex: Bahia)
+python scripts/build_uf_packages.py --uf BA
+```
 
 ## Estrutura incluída
 

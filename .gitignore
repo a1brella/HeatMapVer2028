@@ -3,8 +3,34 @@ data/ceara_eleicoes.duckdb
 data/ceara_eleicoes.duckdb.wal
 data/downloads/
 
-# Pacotes compactados de deploy
+# Pacotes compactados de deploy e JSONs pesados das demais UFs (~1,26 GB; gerados via build_all_br.py)
 outputs/*.tar.gz
+outputs/ac/
+outputs/al/
+outputs/am/
+outputs/ap/
+outputs/ba/
+outputs/df/
+outputs/es/
+outputs/go/
+outputs/ma/
+outputs/mg/
+outputs/ms/
+outputs/mt/
+outputs/pa/
+outputs/pb/
+outputs/pe/
+outputs/pi/
+outputs/pr/
+outputs/rj/
+outputs/rn/
+outputs/ro/
+outputs/rr/
+outputs/rs/
+outputs/sc/
+outputs/se/
+outputs/sp/
+outputs/to/
 
 # Python / ambiente
 __pycache__/
